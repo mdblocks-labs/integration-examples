@@ -1,0 +1,7 @@
+mdblocks: 1
+given:
+  request: {"url": "http://127.0.0.1:8765/missing"}
+params:
+  fail_on_status: false
+expect:
+  response: {"status": 404, "headers": {"Server": "fake-services", "Date": "Mon, 08 Dec 2026 09:00:00 GMT", "Content-Type": "application/json", "Content-Length": "38"}, "body": {"error": "no route for GET /missing"}}

@@ -1,0 +1,8 @@
+mdblocks: 1
+given:
+  invoice: {"vendor": "Juniper Print & Pack", "invoice_number": "INV-3307", "po_number": "PO-9999", "currency": "USD", "total": 642.4, "line_items": [{"description": "Plate setup", "quantity": 1, "unit_price": 642.4, "amount": 642.4}]}
+  email: {"from": "accounts@juniper-print.example", "subject": "Invoice INV-3307"}
+  orders: [{"po_number": "PO-7745", "vendor": "Juniper Print & Pack", "amount": 642.40, "currency": "USD"}]
+expect:
+  action: "alert"
+  finding: {"invoice_number": "INV-3307", "vendor": "Juniper Print & Pack", "po_number": "PO-9999", "currency": "USD", "total": 642.4, "line_total": 642.4, "from": "accounts@juniper-print.example", "subject": "Invoice INV-3307", "problems": ["no open purchase order PO-9999"]}

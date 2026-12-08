@@ -1,0 +1,6 @@
+{
+  "from": "accounts@juniper-print.example",
+  "subject": "Juniper Print & Pack: invoice INV-3307",
+  "received": "2026-12-07T16:40:00Z",
+  "body": "Hi,\n\nInvoice INV-3307 for your order PO-7745 is attached and repeated below.\n\n  2,000 x Shipping labels, 4x6     @ 0.12   =   240.00\n    400 x Mailer boxes, small      @ 0.85   =   340.00\n      1 x Plate setup                       =    62.40\n\nTotal: 642.40 USD\n\nBest regards,\nJuniper Print & Pack"
+}

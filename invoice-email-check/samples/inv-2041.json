@@ -1,0 +1,6 @@
+{
+  "from": "billing@alder-supply.example",
+  "subject": "Invoice INV-2041 for PO-7731",
+  "received": "2026-12-07T15:12:00Z",
+  "body": "Hello,\n\nPlease find our invoice INV-2041 for purchase order PO-7731.\n\n  40 x Pallet wrap, 500 m      @ 18.50   =   740.00\n  12 x Corner boards, 1.2 m    @  9.25   =   111.00\n   3 x Strapping kit           @ 69.00   =   207.00\n\nTotal due: USD 1,178.00, payable within 30 days.\n\nThank you,\nAlder Supply Co."
+}

@@ -1,0 +1,5 @@
+mdblocks: 1
+given:
+  request: {"method": "POST", "url": "http://127.0.0.1:8765/echo", "query": {"dry_run": "1"}, "json": {"order": "A-1001"}}
+expect:
+  response: {"status": 200, "headers": {"Server": "fake-services", "Date": "Mon, 08 Dec 2026 09:00:00 GMT", "Content-Type": "application/json", "Content-Length": "147"}, "body": {"method": "POST", "path": "/echo?dry_run=1", "authorization": "Bearer http-test", "content_type": "application/json", "json": {"order": "A-1001"}}}

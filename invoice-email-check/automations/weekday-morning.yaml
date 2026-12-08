@@ -1,0 +1,7 @@
+version: 1
+preset: ../presets/samples.yaml
+on:
+  schedule: "0 9 * * 1-5"
+  timezone: America/New_York
+policy:
+  queue: newest_only

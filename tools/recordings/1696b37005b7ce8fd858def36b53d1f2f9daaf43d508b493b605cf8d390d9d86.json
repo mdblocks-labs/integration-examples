@@ -1,0 +1,26 @@
+{
+  "id": "msg_01TestInvoice3307",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-opus-5-5",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "test-signature"
+    },
+    {
+      "type": "text",
+      "text": "{\"vendor\": \"Juniper Print & Pack\", \"invoice_number\": \"INV-3307\", \"po_number\": \"PO-7745\", \"currency\": \"USD\", \"total\": 642.4, \"line_items\": [{\"description\": \"Shipping labels, 4x6\", \"quantity\": 2000, \"unit_price\": 0.12, \"amount\": 240.0}, {\"description\": \"Mailer boxes, small\", \"quantity\": 400, \"unit_price\": 0.85, \"amount\": 340.0}, {\"description\": \"Plate setup\", \"quantity\": 1, \"unit_price\": 62.4, \"amount\": 62.4}]}"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 405,
+    "output_tokens": 171,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  }
+}

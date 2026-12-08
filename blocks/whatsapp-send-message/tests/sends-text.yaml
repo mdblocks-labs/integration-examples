@@ -1,0 +1,8 @@
+mdblocks: 1
+given:
+  message: {"to": "15551234567", "type": "text", "text": {"body": "Your order A-1001 shipped."}}
+params:
+  phone_number_id: "106540352242922"
+  base_url: http://127.0.0.1:8765
+expect:
+  sent: {"message_id": "wamid.TEST4567", "wa_id": "15551234567"}

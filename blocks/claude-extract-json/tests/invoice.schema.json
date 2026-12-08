@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["vendor", "invoice_number", "po_number", "currency", "total", "line_items"],
+  "properties": {
+    "vendor": {"type": ["string", "null"]},
+    "invoice_number": {"type": ["string", "null"]},
+    "po_number": {"type": ["string", "null"]},
+    "currency": {"type": ["string", "null"], "description": "ISO 4217 code, such as USD"},
+    "total": {"type": ["number", "null"]},
+    "line_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["description", "quantity", "unit_price", "amount"],
+        "properties": {
+          "description": {"type": "string"},
+          "quantity": {"type": "number"},
+          "unit_price": {"type": "number"},
+          "amount": {"type": "number"}
+        }
+      }
+    }
+  }
+}

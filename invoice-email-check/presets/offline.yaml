@@ -1,0 +1,11 @@
+# The samples, sent to the stand-in server `tools/fake_services.py` instead of
+# Slack, Notion and Claude. Paths in `in:` resolve against this file's directory.
+in:
+  email: ../samples/inv-2041.json
+  schema: ../schema.json
+  orders: ../samples/orders.json
+params:
+  channel: C0123456789
+  database_id: 0f3c9a1e2b7d4c58a6e1f2d3c4b5a697
+  base_url: http://127.0.0.1:8765
+runner: local
