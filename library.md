@@ -10,6 +10,9 @@ tags:
   - gmail
   - google-sheets
   - google-calendar
+  - x
+  - linkedin
+  - reddit
   - claude
   - http
 license: MIT
@@ -18,8 +21,8 @@ field: Data processing / Integration / Messaging
 
 # Integration examples
 
-Blocks that talk to outside services with a token from a secret or a
-Google sign-in, ready to copy into a workflow, and two workflows that use
+Blocks that talk to outside services with a token from a secret or an
+OAuth sign-in, ready to copy into a workflow, and three workflows that use
 them.
 
 | Block | What it does | Secret |
@@ -33,6 +36,9 @@ them.
 | [Gmail get message](blocks/gmail-get-message/) | Reads one message's sender, subject and text | `GOOGLE_ACCESS_TOKEN` |
 | [Google Sheets append row](blocks/sheets-append-row/) | Adds a row to a tab | `GOOGLE_ACCESS_TOKEN` |
 | [Google Calendar create event](blocks/calendar-create-event/) | Creates an event | `GOOGLE_ACCESS_TOKEN` |
+| [X create post](blocks/x-create-post/) | Publishes a post | `X_ACCESS_TOKEN` |
+| [LinkedIn create post](blocks/linkedin-create-post/) | Publishes a text post | `LINKEDIN_ACCESS_TOKEN` |
+| [Reddit submit post](blocks/reddit-submit-post/) | Submits a post to a subreddit | `REDDIT_ACCESS_TOKEN` |
 | [Claude extract to JSON](blocks/claude-extract-json/) | Reads text into JSON that matches a schema | `ANTHROPIC_API_KEY` |
 | [HTTP request](blocks/http-request/) | Calls any HTTP API | `HTTP_REQUEST_TOKEN` |
 
@@ -44,3 +50,7 @@ due date on Google Calendar.
 [WhatsApp support bot](support-bot/) answers a WhatsApp message from Notion
 help pages with Claude, or posts it to Slack for a person when the pages do
 not cover it.
+
+[Weekly social posts](social-posts/) drafts a post for X, LinkedIn and
+Reddit from the week's notes with Claude every Monday, and waits for a person
+to approve them before any is published.

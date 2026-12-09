@@ -1,0 +1,7 @@
+mdblocks: 1
+given:
+  draft: {"x": "Invoices now check themselves: https://github.com/mdblocks-labs/integration-examples/tree/main/invoice-email-check/automations", "linkedin": "A longer post.", "reddit_title": "A title", "reddit_text": "A body."}
+expect:
+  x: {"text": "Invoices now check themselves: https://github.com/mdblocks-labs/integration-examples/tree/main/invoice-email-check/automations"}
+  linkedin: {"text": "A longer post."}
+  reddit: {"title": "A title", "text": "A body."}

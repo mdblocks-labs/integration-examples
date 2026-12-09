@@ -1,0 +1,5 @@
+version: 1
+preset: ../presets/weekly.yaml
+on:
+  schedule: "0 9 * * 1"
+  timezone: America/New_York

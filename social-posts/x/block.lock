@@ -1,0 +1,15 @@
+version = 1
+revision = 3
+requires-python = ">=3.11"
+
+[options]
+exclude-newer = "2026-12-09T20:33:35Z"
+
+[mdb]
+format_version = 1
+deps_hash = "b3-1-8e7c53c2aef5c49b89fc21589f8a9f28ff51a8a1ab24672bdbf0849af0a7f64d"
+env_id = "env-a281b94dcd4d32902034ba9125e7fee68ba43572f5d44cd90f68e6f1fadbe740"
+resolver = "uv 0.11.26"
+resolved_at = "2026-12-09T20:33:37.142Z"
+python = { version = "3.11.15", requires = ">=3.11" }
+exclude_newer = "2026-12-09T20:33:35Z"

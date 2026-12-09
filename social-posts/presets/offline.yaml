@@ -1,0 +1,11 @@
+# The sample notes, drafted and posted through the stand-in server
+# `tools/fake_services.py` instead of Claude, X, LinkedIn and Reddit. Paths in
+# `in:` resolve against this file's directory.
+in:
+  notes: ../this-week.md
+  schema: ../posts.schema.json
+params:
+  subreddit: mdblocks
+  user_agent: "script:weekly-posts:1.0 (by /u/mdblocks-test)"
+  base_url: http://127.0.0.1:8765
+runner: local

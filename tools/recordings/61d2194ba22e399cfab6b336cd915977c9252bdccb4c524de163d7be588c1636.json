@@ -1,0 +1,26 @@
+{
+  "id": "msg_01TestWeeklySocialDraft",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-opus-5-5",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "test-signature"
+    },
+    {
+      "type": "text",
+      "text": "{\"x\": \"The invoice email check in mdBlocks now starts on its own: it polls Gmail every 5 minutes and checks each new invoice against its purchase order. https://github.com/mdblocks-labs/integration-examples\", \"linkedin\": \"Invoices that check themselves.\\n\\nThe invoice email check example in mdBlocks now starts from new Gmail mail. An automation polls the inbox every 5 minutes and runs the check once for each new invoice.\\n\\nClaude reads each invoice into fields. A Python block then does the checking: the line items must add up, and the purchase order must exist and match the amount and currency. A clean invoice's due date goes on Google Calendar, and a problem goes to Google Sheets and Slack.\\n\\nIt comes with new blocks for Gmail, Google Sheets and Google Calendar. You sign in to Google once, and each run gets a fresh access token.\\n\\nThe blocks and the workflow: https://github.com/mdblocks-labs/integration-examples\", \"reddit_title\": \"The invoice email check example now polls Gmail and checks each new invoice against its purchase order\", \"reddit_text\": \"The invoice email check example now starts from new Gmail mail. An automation polls the inbox every 5 minutes and runs the workflow once for each new invoice.\\n\\n- Claude reads the invoice into fields.\\n- A Python block checks that the line items add up and that the purchase order exists and matches the amount and currency.\\n- A clean invoice's due date goes on Google Calendar; a problem goes to Google Sheets and Slack.\\n\\nThere are new blocks for Gmail, Google Sheets and Google Calendar. Sign in once with `mdb credentials add google`, and each run gets a fresh access token.\\n\\nCode: https://github.com/mdblocks-labs/integration-examples\"}"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 301,
+    "output_tokens": 498,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  }
+}

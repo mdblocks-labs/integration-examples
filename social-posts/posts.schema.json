@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["x", "linkedin", "reddit_title", "reddit_text"],
+  "properties": {
+    "x": {"type": "string", "description": "The post for X: at most 260 characters, counting each link as 23."},
+    "linkedin": {"type": "string", "description": "The post for LinkedIn: plain text, 600 to 1,300 characters."},
+    "reddit_title": {"type": "string", "description": "The Reddit post's title: at most 200 characters."},
+    "reddit_text": {"type": "string", "description": "The Reddit post's body in Markdown."}
+  }
+}

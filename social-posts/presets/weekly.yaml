@@ -1,0 +1,9 @@
+# Your own X, LinkedIn and Reddit accounts. Paths in `in:` resolve against
+# this file's directory.
+in:
+  notes: ../this-week.md
+  schema: ../posts.schema.json
+params:
+  subreddit: mdblocks
+  user_agent: "script:weekly-posts:1.0 (by /u/yourname)"
+runner: local

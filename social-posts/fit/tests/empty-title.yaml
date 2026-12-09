@@ -1,0 +1,5 @@
+mdblocks: 1
+given:
+  draft: {"x": "A post.", "linkedin": "A longer post.", "reddit_title": " ", "reddit_text": "A body."}
+expect_state: failed
+expect_error: harness_error
