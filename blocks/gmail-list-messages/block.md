@@ -26,7 +26,7 @@ code:
 secrets:
   - GOOGLE_ACCESS_TOKEN
 card:
-  description: List the Gmail messages that match a search, newest first, with a Google sign-in. Also runs as an automation's poll command that finds new mail, like n8n's Gmail Trigger.
+  description: List the Gmail messages that match a search, or poll for new ones as an automation's source, with a Google sign-in, like n8n's Gmail Trigger.
   usage:
     - component
   title: Gmail list messages

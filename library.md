@@ -1,7 +1,7 @@
 ---
 mdblocks: 1
 name: Integration examples
-description: mdBlocks blocks for Slack, Notion, WhatsApp, Gmail, Google Sheets, Google Calendar, Claude and any HTTP API, like n8n's nodes, plus an invoice check and a WhatsApp support bot that use them.
+description: mdBlocks blocks for Slack, Notion, WhatsApp, Claude and any HTTP API, like n8n's nodes, plus an invoice check and a WhatsApp support bot that use them.
 tags:
   - integrations
   - slack

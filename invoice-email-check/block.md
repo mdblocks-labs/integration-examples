@@ -9,7 +9,7 @@ ports:
   out:
     finding: Json
 card:
-  description: Read each new invoice email in Gmail with Claude and check it against the purchase order, then log a problem to Google Sheets and Slack, or put the payment's due date on Google Calendar.
+  description: Check each new Gmail invoice against its purchase order with Claude, then log problems to Google Sheets and Slack or add the due date to Google Calendar.
   usage:
     - workflow
   title: Invoice email check
