@@ -1,7 +1,7 @@
 ---
 mdblocks: 1
 name: Integration examples
-description: Ready-made blocks that post to Slack, add Notion pages, send WhatsApp messages, extract JSON from text with Claude and call any HTTP API, like n8n's built-in nodes, plus an invoice email check and a WhatsApp support bot that use them.
+description: mdBlocks blocks for Slack, Notion, WhatsApp, Claude and any HTTP API, like n8n's nodes, plus an invoice check and a WhatsApp support bot that use them.
 tags:
   - integrations
   - slack
