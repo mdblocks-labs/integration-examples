@@ -9,5 +9,15 @@ params:
   spreadsheet_id: 1vQ3xK9mTb7sLwP2eRj8YhN5cFa0dGu4zXo6iMk1BtE
   range: Invoices
   channel: C0123456789
-  base_url: http://127.0.0.1:8765
+connections:
+  read.gmail:
+    base_url: http://127.0.0.1:8765
+  extract.anthropic:
+    base_url: http://127.0.0.1:8765
+  route.alert.append.sheets:
+    base_url: http://127.0.0.1:8765
+  route.alert.post.slack:
+    base_url: http://127.0.0.1:8765
+  route.schedule.create.calendar:
+    base_url: http://127.0.0.1:8765
 runner: local

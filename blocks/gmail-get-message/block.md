@@ -8,9 +8,6 @@ ports:
   out:
     email: Json
 params:
-  base_url:
-    dtype: string
-    default: "https://gmail.googleapis.com"
   timeout_s:
     dtype: int
     default: 30
@@ -19,8 +16,12 @@ env:
 code:
   lang: python
   entry: gmail_get_message.py
-secrets:
-  - GOOGLE_ACCESS_TOKEN
+connections:
+  gmail:
+    kind: http
+    base_url: https://gmail.googleapis.com
+    auth: bearer
+    secret: GOOGLE_ACCESS_TOKEN
 card:
   description: Read one Gmail message as its sender, recipients, subject, time and text, with a Google sign-in, like n8n's Gmail node.
   usage:
@@ -62,5 +63,5 @@ plain text.
 
 Sign in with the `https://www.googleapis.com/auth/gmail.readonly` scope and
 set the `GOOGLE_ACCESS_TOKEN` secret to the credential, as
-[Gmail list messages](../gmail-list-messages/) says. `base_url` exists so the
-tests can point the block at a stand-in server.
+[Gmail list messages](../gmail-list-messages/) says. A preset or a test case
+can point the `gmail` connection at a stand-in server.

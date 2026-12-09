@@ -1,7 +1,8 @@
 mdblocks: 1
 given:
   search: {"query": "refund"}
-params:
-  base_url: http://127.0.0.1:8765
+connections:
+  notion:
+    base_url: http://127.0.0.1:8765
 expect:
   pages: [{"id": "eade8ef6702a147aabf3a22c50892f2d", "url": "https://www.notion.so/eade8ef6702a147aabf3a22c50892f2d", "title": "Refunds and returns", "text": "You can return any item within 30 days of delivery for a full refund.\nItems that arrive damaged are refunded or replaced at no cost. Send a photo of the damage with your order number.\nRefunds reach the original payment method within 5 business days of approval."}]

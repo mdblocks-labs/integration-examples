@@ -20,7 +20,8 @@ def run(request, fail_on_status, timeout_s):
         headers.setdefault("Content-Type", "application/json")
     elif "body" in request:
         data = request["body"].encode()
-    token = os.environ.get("HTTP_REQUEST_TOKEN", "")
+    api = json.loads(os.environ["MDB_CONNECTION_API"])
+    token = os.environ.get(api["secret"], "")
     if token and not any(name.lower() == "authorization" for name in headers):
         headers["Authorization"] = f"Bearer {token}"
     outgoing = urllib.request.Request(url, data=data, headers=headers, method=request.get("method", "GET").upper())

@@ -18,9 +18,6 @@ params:
   effort:
     dtype: string
     default: "low"
-  base_url:
-    dtype: string
-    default: "https://api.anthropic.com"
 env:
   requires_python: ">=3.11"
   python:
@@ -28,8 +25,12 @@ env:
 code:
   lang: python
   entry: claude_extract_json.py
-secrets:
-  - ANTHROPIC_API_KEY
+connections:
+  anthropic:
+    kind: http
+    base_url: https://api.anthropic.com
+    auth: bearer
+    secret: ANTHROPIC_API_KEY
 card:
   description: Turn an email, a message or any text into JSON that matches a schema you give, with Claude and an Anthropic API key. Structured output, like n8n's Information Extractor.
   usage:
@@ -82,5 +83,5 @@ and says so.
 ## Set up
 
 Create an API key in the Claude Console and put it in the
-`ANTHROPIC_API_KEY` secret. `base_url` exists so the tests can point the
-block at a stand-in server.
+`ANTHROPIC_API_KEY` secret. A preset or a test case can point the
+`anthropic` connection at a stand-in server.

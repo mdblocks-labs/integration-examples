@@ -16,9 +16,6 @@ params:
   user_agent:
     dtype: string
     default: ""
-  base_url:
-    dtype: string
-    default: "https://oauth.reddit.com"
   timeout_s:
     dtype: int
     default: 30
@@ -27,8 +24,12 @@ env:
 code:
   lang: python
   entry: reddit_submit_post.py
-secrets:
-  - REDDIT_ACCESS_TOKEN
+connections:
+  reddit:
+    kind: http
+    base_url: https://oauth.reddit.com
+    auth: bearer
+    secret: REDDIT_ACCESS_TOKEN
 card:
   description: Submit a text or link post to a subreddit as the signed-in Reddit account, with a Reddit sign-in, like n8n's Reddit node.
   usage:
@@ -88,4 +89,5 @@ made.
 
 3. Set the `REDDIT_ACCESS_TOKEN` secret to `credential://reddit`.
 
-`base_url` exists so the tests can point the block at a stand-in server.
+A preset or a test case can point the `reddit` connection at a stand-in
+server.

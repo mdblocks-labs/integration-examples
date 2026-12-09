@@ -5,17 +5,18 @@ import urllib.error
 import urllib.request
 
 
-def run(message, phone_number_id, graph_version, base_url, timeout_s):
+def run(message, phone_number_id, graph_version, timeout_s):
+    api = json.loads(os.environ["MDB_CONNECTION_WHATSAPP"])
     if not phone_number_id:
         raise ValueError("set `phone_number_id` to the business number's ID")
     if not message.get("to"):
         raise ValueError("the message needs `to`, the recipient's number with its country code")
     body = {"messaging_product": "whatsapp", **message}
     request = urllib.request.Request(
-        f"{base_url.rstrip('/')}/{graph_version}/{phone_number_id}/messages",
+        f"{api['base_url'].rstrip('/')}/{graph_version}/{phone_number_id}/messages",
         data=json.dumps(body).encode(),
         headers={
-            "Authorization": f"Bearer {os.environ['WHATSAPP_TOKEN']}",
+            "Authorization": f"Bearer {os.environ[api['secret']]}",
             "Content-Type": "application/json",
         },
         method="POST",

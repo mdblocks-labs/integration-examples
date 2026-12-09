@@ -14,9 +14,6 @@ params:
   graph_version:
     dtype: string
     default: "v23.0"
-  base_url:
-    dtype: string
-    default: "https://graph.facebook.com"
   timeout_s:
     dtype: int
     default: 30
@@ -25,8 +22,12 @@ env:
 code:
   lang: python
   entry: whatsapp_send_message.py
-secrets:
-  - WHATSAPP_TOKEN
+connections:
+  whatsapp:
+    kind: http
+    base_url: https://graph.facebook.com
+    auth: bearer
+    secret: WHATSAPP_TOKEN
 card:
   description: Send a WhatsApp message through the WhatsApp Business Cloud API with a system-user token, like n8n's WhatsApp node.
   usage:
@@ -76,5 +77,5 @@ A template message, for someone who has not written in the last 24 hours:
 
 `graph_version` is the Graph API version in the URL. A refused message fails
 the run with Meta's error message, such as a recipient outside the 24-hour
-window. `base_url` exists so the tests can point the block at a stand-in
-server.
+window. A preset or a test case can point the `whatsapp` connection at a
+stand-in server.

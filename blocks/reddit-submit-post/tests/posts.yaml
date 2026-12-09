@@ -4,6 +4,8 @@ given:
 params:
   subreddit: r/mdblocks
   user_agent: "script:weekly-posts:1.0 (by /u/mdblocks-test)"
-  base_url: http://127.0.0.1:8765
+connections:
+  reddit:
+    base_url: http://127.0.0.1:8765
 expect:
   posted: {"id": "t3_a8t6rch", "url": "https://www.reddit.com/r/mdblocks/comments/a8t6rch/a_weekly_socialpost_workflow_in_mdblocks/"}

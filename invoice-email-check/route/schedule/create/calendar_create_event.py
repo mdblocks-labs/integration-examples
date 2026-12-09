@@ -6,11 +6,12 @@ import urllib.parse
 import urllib.request
 
 
-def run(event, calendar_id, base_url, timeout_s):
+def run(event, calendar_id, timeout_s):
+    api = json.loads(os.environ["MDB_CONNECTION_CALENDAR"])
     request = urllib.request.Request(
-        f"{base_url.rstrip('/')}/calendar/v3/calendars/{urllib.parse.quote(calendar_id, safe='')}/events",
+        f"{api['base_url'].rstrip('/')}/calendar/v3/calendars/{urllib.parse.quote(calendar_id, safe='')}/events",
         data=json.dumps(event).encode(),
-        headers={"Authorization": f"Bearer {os.environ['GOOGLE_ACCESS_TOKEN']}", "Content-Type": "application/json"},
+        headers={"Authorization": f"Bearer {os.environ[api['secret']]}", "Content-Type": "application/json"},
         method="POST",
     )
     try:

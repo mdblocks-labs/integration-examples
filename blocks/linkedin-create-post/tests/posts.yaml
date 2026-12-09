@@ -1,7 +1,8 @@
 mdblocks: 1
 given:
   post: {"text": "This week we added a weekly social-post workflow (X, LinkedIn and Reddit) to #mdBlocks."}
-params:
-  base_url: http://127.0.0.1:8765
+connections:
+  linkedin:
+    base_url: http://127.0.0.1:8765
 expect:
   posted: {"id": "urn:li:share:7406893927435061691", "url": "https://www.linkedin.com/feed/update/urn:li:share:7406893927435061691/"}

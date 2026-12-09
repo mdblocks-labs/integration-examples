@@ -14,9 +14,6 @@ params:
   notion_version:
     dtype: string
     default: "2022-06-28"
-  base_url:
-    dtype: string
-    default: "https://api.notion.com"
   timeout_s:
     dtype: int
     default: 30
@@ -25,8 +22,12 @@ env:
 code:
   lang: python
   entry: notion_search.py
-secrets:
-  - NOTION_TOKEN
+connections:
+  notion:
+    kind: http
+    base_url: https://api.notion.com
+    auth: bearer
+    secret: NOTION_TOKEN
 card:
   description: Find Notion pages whose titles match a query and return their text, with an internal integration token, like n8n's Notion search.
   usage:
@@ -74,5 +75,5 @@ quotes and callouts, one per line.
 2. Open each page to search, or the page above them, choose **Connections**
    in its `•••` menu and add the integration.
 
-`base_url` exists so the tests can point the block at a stand-in server;
-leave it at `https://api.notion.com`.
+A preset or a test case can point the `notion` connection at a stand-in
+server.

@@ -4,7 +4,8 @@ import os
 import urllib.request
 
 
-def run(message, channel, base_url, timeout_s):
+def run(message, channel, timeout_s):
+    api = json.loads(os.environ["MDB_CONNECTION_SLACK"])
     body = dict(message)
     if not body.get("channel"):
         if not channel:
@@ -13,10 +14,10 @@ def run(message, channel, base_url, timeout_s):
     if not body.get("text") and not body.get("blocks"):
         raise ValueError("the message needs `text` or `blocks`")
     request = urllib.request.Request(
-        f"{base_url.rstrip('/')}/api/chat.postMessage",
+        f"{api['base_url'].rstrip('/')}/api/chat.postMessage",
         data=json.dumps(body).encode(),
         headers={
-            "Authorization": f"Bearer {os.environ['SLACK_BOT_TOKEN']}",
+            "Authorization": f"Bearer {os.environ[api['secret']]}",
             "Content-Type": "application/json; charset=utf-8",
         },
         method="POST",

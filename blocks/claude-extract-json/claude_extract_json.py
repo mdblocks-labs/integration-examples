@@ -1,12 +1,14 @@
 """claude_extract_json.py — extract JSON that matches a schema from a document, with Claude."""
 import json
+import os
 
 import anthropic
 
 
-def run(document, schema, instructions, model, effort, base_url):
+def run(document, schema, instructions, model, effort):
     text = document if isinstance(document, str) else json.dumps(document, indent=2, ensure_ascii=False)
-    client = anthropic.Anthropic(base_url=base_url)  # reads ANTHROPIC_API_KEY
+    api = json.loads(os.environ["MDB_CONNECTION_ANTHROPIC"])
+    client = anthropic.Anthropic(api_key=os.environ[api["secret"]], base_url=api["base_url"])
     response = client.beta.messages.create(
         model=model,
         max_tokens=16000,

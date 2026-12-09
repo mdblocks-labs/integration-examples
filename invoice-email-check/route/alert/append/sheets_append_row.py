@@ -6,7 +6,8 @@ import urllib.parse
 import urllib.request
 
 
-def run(row, spreadsheet_id, range, base_url, timeout_s):
+def run(row, spreadsheet_id, range, timeout_s):
+    api = json.loads(os.environ["MDB_CONNECTION_SHEETS"])
     if not spreadsheet_id:
         raise ValueError("no spreadsheet: set the `spreadsheet_id` setting")
     if not isinstance(row, list):
@@ -14,10 +15,10 @@ def run(row, spreadsheet_id, range, base_url, timeout_s):
     # RAW stores each value as given, so text from an email can never become a formula.
     query = urllib.parse.urlencode({"valueInputOption": "RAW", "insertDataOption": "INSERT_ROWS"})
     request = urllib.request.Request(
-        f"{base_url.rstrip('/')}/v4/spreadsheets/{urllib.parse.quote(spreadsheet_id, safe='')}"
+        f"{api['base_url'].rstrip('/')}/v4/spreadsheets/{urllib.parse.quote(spreadsheet_id, safe='')}"
         f"/values/{urllib.parse.quote(range, safe='')}:append?{query}",
         data=json.dumps({"values": [row]}).encode(),
-        headers={"Authorization": f"Bearer {os.environ['GOOGLE_ACCESS_TOKEN']}", "Content-Type": "application/json"},
+        headers={"Authorization": f"Bearer {os.environ[api['secret']]}", "Content-Type": "application/json"},
         method="POST",
     )
     try:

@@ -11,9 +11,6 @@ params:
   calendar_id:
     dtype: string
     default: "primary"
-  base_url:
-    dtype: string
-    default: "https://www.googleapis.com"
   timeout_s:
     dtype: int
     default: 30
@@ -22,8 +19,12 @@ env:
 code:
   lang: python
   entry: calendar_create_event.py
-secrets:
-  - GOOGLE_ACCESS_TOKEN
+connections:
+  calendar:
+    kind: http
+    base_url: https://www.googleapis.com
+    auth: bearer
+    secret: GOOGLE_ACCESS_TOKEN
 card:
   description: Create an event in a Google Calendar, such as a reminder on a payment's due date, with a Google sign-in, like n8n's Google Calendar node.
   usage:
@@ -63,5 +64,5 @@ ID from its settings page.
 Turn on the Google Calendar API for your OAuth client, and sign in with the
 `https://www.googleapis.com/auth/calendar.events.owned` scope, as
 [Connect Google and X accounts](https://mdblocks.com/docs/get-started/configuration/connect-google-and-x)
-says. Set the `GOOGLE_ACCESS_TOKEN` secret to the credential. `base_url`
-exists so the tests can point the block at a stand-in server.
+says. Set the `GOOGLE_ACCESS_TOKEN` secret to the credential. A preset or
+a test case can point the `calendar` connection at a stand-in server.

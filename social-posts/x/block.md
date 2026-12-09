@@ -10,9 +10,6 @@ ports:
   out:
     posted: Json
 params:
-  base_url:
-    dtype: string
-    default: "https://api.x.com"
   timeout_s:
     dtype: int
     default: 30
@@ -21,8 +18,12 @@ env:
 code:
   lang: python
   entry: x_create_post.py
-secrets:
-  - X_ACCESS_TOKEN
+connections:
+  x:
+    kind: http
+    base_url: https://api.x.com
+    auth: bearer
+    secret: X_ACCESS_TOKEN
 card:
   description: Publish a post on X as the signed-in account, with an X sign-in, like n8n's X node.
   usage:
@@ -69,5 +70,5 @@ says:
 mdb credentials add x --name x --client-id <id> --scope tweet.write
 ```
 
-Set the `X_ACCESS_TOKEN` secret to `credential://x`. `base_url` exists so
-the tests can point the block at a stand-in server.
+Set the `X_ACCESS_TOKEN` secret to `credential://x`. A preset or a test
+case can point the `x` connection at a stand-in server.

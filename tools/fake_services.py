@@ -1,7 +1,7 @@
 """fake_services.py — a stand-in for Slack, Notion, WhatsApp, Gmail, Sheets, Calendar, X, LinkedIn, Reddit, Anthropic and an echo endpoint.
 
-The block tests and the offline preset point every block's `base_url` at this
-server, so nothing reaches the real services. Run it with
+The block tests and the offline preset point every connection's `base_url` at
+this server, so nothing reaches the real services. Run it with
 `python3 tools/fake_services.py [port]` (default 8765).
 
 Slack, Notion, WhatsApp, Sheets, Calendar, X, LinkedIn and Reddit answers are

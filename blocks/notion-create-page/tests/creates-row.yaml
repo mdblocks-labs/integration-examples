@@ -3,6 +3,8 @@ given:
   page: {"properties": {"Name": {"title": [{"text": {"content": "INV-2041"}}]}, "Amount": {"number": 1840.5}}}
 params:
   database_id: 0f3c9a1e2b7d4c58a6e1f2d3c4b5a697
-  base_url: http://127.0.0.1:8765
+connections:
+  notion:
+    base_url: http://127.0.0.1:8765
 expect:
   created: {"id": "e65836e88d17b17c094367690091a92f", "url": "https://www.notion.so/e65836e88d17b17c094367690091a92f"}

@@ -3,6 +3,8 @@ given:
   post: {"title": "Hello", "url": "https://mdblocks.com"}
 params:
   subreddit: mdblocks
-  base_url: http://127.0.0.1:8765
+connections:
+  reddit:
+    base_url: http://127.0.0.1:8765
 expect_state: failed
 expect_error: harness_error

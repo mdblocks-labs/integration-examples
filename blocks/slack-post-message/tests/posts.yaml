@@ -3,6 +3,8 @@ given:
   message: {"text": "Invoice INV-2041 needs a look: the total is 120.00 more than PO-7731."}
 params:
   channel: C0123456789
-  base_url: http://127.0.0.1:8765
+connections:
+  slack:
+    base_url: http://127.0.0.1:8765
 expect:
   posted: {"channel": "C0123456789", "ts": "1765184400.000100", "message": {"type": "message", "text": "Invoice INV-2041 needs a look: the total is 120.00 more than PO-7731.", "ts": "1765184400.000100"}}

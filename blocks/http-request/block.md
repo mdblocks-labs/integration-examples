@@ -19,8 +19,11 @@ env:
 code:
   lang: python
   entry: http_request.py
-secrets:
-  - HTTP_REQUEST_TOKEN
+connections:
+  api:
+    kind: http
+    auth: bearer
+    secret: HTTP_REQUEST_TOKEN
 card:
   description: Call any HTTP or REST API and get the status, headers and body back, like n8n's HTTP Request node. Sends a bearer token from a secret.
   usage:

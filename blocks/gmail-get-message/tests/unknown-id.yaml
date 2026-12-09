@@ -1,7 +1,8 @@
 mdblocks: 1
 given:
   message: {"id": "0000000000000000"}
-params:
-  base_url: http://127.0.0.1:8765
+connections:
+  gmail:
+    base_url: http://127.0.0.1:8765
 expect_state: failed
 expect_error: harness_error

@@ -8,5 +8,15 @@ in:
 params:
   phone_number_id: "106540352242922"
   channel: C0123456789
-  base_url: http://127.0.0.1:8765
+connections:
+  query.anthropic:
+    base_url: http://127.0.0.1:8765
+  search.notion:
+    base_url: http://127.0.0.1:8765
+  draft.anthropic:
+    base_url: http://127.0.0.1:8765
+  route.escalate.post.slack:
+    base_url: http://127.0.0.1:8765
+  route.reply.send.whatsapp:
+    base_url: http://127.0.0.1:8765
 runner: local

@@ -2,7 +2,8 @@ mdblocks: 1
 given:
   document: "@email.json"
   schema: "@invoice.schema.json"
-params:
-  base_url: http://127.0.0.1:8765
+connections:
+  anthropic:
+    base_url: http://127.0.0.1:8765
 expect:
   data: {"vendor": "Alder Supply Co.", "invoice_number": "INV-2041", "po_number": "PO-7731", "currency": "USD", "total": 1178.0, "line_items": [{"description": "Pallet wrap, 500 m", "quantity": 40, "unit_price": 18.5, "amount": 740.0}, {"description": "Corner boards, 1.2 m", "quantity": 12, "unit_price": 9.25, "amount": 111.0}, {"description": "Strapping kit", "quantity": 3, "unit_price": 69.0, "amount": 207.0}]}

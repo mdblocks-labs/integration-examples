@@ -6,7 +6,8 @@ import urllib.parse
 import urllib.request
 
 
-def run(post, subreddit, user_agent, base_url, timeout_s):
+def run(post, subreddit, user_agent, timeout_s):
+    api = json.loads(os.environ["MDB_CONNECTION_REDDIT"])
     if not subreddit:
         raise ValueError("no subreddit: set the `subreddit` setting")
     if not user_agent:
@@ -16,9 +17,9 @@ def run(post, subreddit, user_agent, base_url, timeout_s):
     form = {"api_type": "json", "sr": subreddit.removeprefix("r/"), "title": post["title"]}
     form |= {"kind": "self", "text": post["text"]} if post.get("text") else {"kind": "link", "url": post["url"]}
     request = urllib.request.Request(
-        f"{base_url.rstrip('/')}/api/submit",
+        f"{api['base_url'].rstrip('/')}/api/submit",
         data=urllib.parse.urlencode(form).encode(),
-        headers={"Authorization": f"Bearer {os.environ['REDDIT_ACCESS_TOKEN']}", "User-Agent": user_agent,
+        headers={"Authorization": f"Bearer {os.environ[api['secret']]}", "User-Agent": user_agent,
                  "Content-Type": "application/x-www-form-urlencoded"},
         method="POST",
     )

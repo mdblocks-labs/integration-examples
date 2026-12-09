@@ -5,17 +5,18 @@ import urllib.error
 import urllib.request
 
 
-def run(page, database_id, notion_version, base_url, timeout_s):
+def run(page, database_id, notion_version, timeout_s):
+    api = json.loads(os.environ["MDB_CONNECTION_NOTION"])
     body = dict(page)
     if "parent" not in body:
         if not database_id:
             raise ValueError("no parent: set `database_id` or put `parent` in the page")
         body["parent"] = {"database_id": database_id}
     request = urllib.request.Request(
-        f"{base_url.rstrip('/')}/v1/pages",
+        f"{api['base_url'].rstrip('/')}/v1/pages",
         data=json.dumps(body).encode(),
         headers={
-            "Authorization": f"Bearer {os.environ['NOTION_TOKEN']}",
+            "Authorization": f"Bearer {os.environ[api['secret']]}",
             "Notion-Version": notion_version,
             "Content-Type": "application/json",
         },

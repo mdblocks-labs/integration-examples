@@ -1,7 +1,8 @@
 mdblocks: 1
 given:
   post: {"text": "This week: a weekly social-post workflow, with an approval step."}
-params:
-  base_url: http://127.0.0.1:8765
+connections:
+  x:
+    base_url: http://127.0.0.1:8765
 expect:
   posted: {"id": "1997136054882745935", "text": "This week: a weekly social-post workflow, with an approval step.", "url": "https://x.com/i/web/status/1997136054882745935"}

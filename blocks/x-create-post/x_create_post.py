@@ -5,13 +5,14 @@ import urllib.error
 import urllib.request
 
 
-def run(post, base_url, timeout_s):
+def run(post, timeout_s):
+    api = json.loads(os.environ["MDB_CONNECTION_X"])
     if not post.get("text") and not post.get("media"):
         raise ValueError("the post needs `text` or `media`")
     request = urllib.request.Request(
-        f"{base_url.rstrip('/')}/2/tweets",
+        f"{api['base_url'].rstrip('/')}/2/tweets",
         data=json.dumps(post).encode(),
-        headers={"Authorization": f"Bearer {os.environ['X_ACCESS_TOKEN']}", "Content-Type": "application/json"},
+        headers={"Authorization": f"Bearer {os.environ[api['secret']]}", "Content-Type": "application/json"},
         method="POST",
     )
     try:

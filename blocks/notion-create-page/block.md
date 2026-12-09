@@ -14,9 +14,6 @@ params:
   notion_version:
     dtype: string
     default: "2022-06-28"
-  base_url:
-    dtype: string
-    default: "https://api.notion.com"
   timeout_s:
     dtype: int
     default: 30
@@ -25,8 +22,12 @@ env:
 code:
   lang: python
   entry: notion_create_page.py
-secrets:
-  - NOTION_TOKEN
+connections:
+  notion:
+    kind: http
+    base_url: https://api.notion.com
+    auth: bearer
+    secret: NOTION_TOKEN
 card:
   description: Add a row to a Notion database, or a page under another page, with an internal integration token, like n8n's Notion node.
   usage:
@@ -73,4 +74,5 @@ column names and types, for example:
 
 `notion_version` is sent as the `Notion-Version` header. A Notion error, such
 as a property that does not exist, fails the run with Notion's message.
-`base_url` exists so the tests can point the block at a stand-in server.
+A preset or a test case can point the `notion` connection at a stand-in
+server.

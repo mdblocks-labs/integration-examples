@@ -11,9 +11,6 @@ params:
   channel:
     dtype: string
     default: ""
-  base_url:
-    dtype: string
-    default: "https://slack.com"
   timeout_s:
     dtype: int
     default: 30
@@ -22,8 +19,12 @@ env:
 code:
   lang: python
   entry: slack_post_message.py
-secrets:
-  - SLACK_BOT_TOKEN
+connections:
+  slack:
+    kind: http
+    base_url: https://slack.com
+    auth: bearer
+    secret: SLACK_BOT_TOKEN
 card:
   description: Post a message to a Slack channel with a bot token, like n8n's Slack node.
   usage:
@@ -65,5 +66,5 @@ Slack answers an error with HTTP 200 and `"ok": false`. The block raises with
 Slack's error code, such as `channel_not_found` or `not_in_channel`, so the
 run fails instead of reporting a message that was never posted.
 
-`base_url` exists so the tests can point the block at a stand-in server;
-leave it at `https://slack.com`.
+A preset or a test case can point the `slack` connection at a stand-in
+server.

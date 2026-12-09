@@ -4,6 +4,8 @@ given:
 params:
   subreddit: no-such-subreddit
   user_agent: "script:weekly-posts:1.0 (by /u/mdblocks-test)"
-  base_url: http://127.0.0.1:8765
+connections:
+  reddit:
+    base_url: http://127.0.0.1:8765
 expect_state: failed
 expect_error: harness_error

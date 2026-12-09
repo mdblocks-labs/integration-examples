@@ -14,9 +14,6 @@ params:
   range:
     dtype: string
     default: "Sheet1"
-  base_url:
-    dtype: string
-    default: "https://sheets.googleapis.com"
   timeout_s:
     dtype: int
     default: 30
@@ -25,8 +22,12 @@ env:
 code:
   lang: python
   entry: sheets_append_row.py
-secrets:
-  - GOOGLE_ACCESS_TOKEN
+connections:
+  sheets:
+    kind: http
+    base_url: https://sheets.googleapis.com
+    auth: bearer
+    secret: GOOGLE_ACCESS_TOKEN
 card:
   description: Add a row to the bottom of a Google Sheets tab, with a Google sign-in, like n8n's Google Sheets node.
   usage:
@@ -67,5 +68,5 @@ an email stays text and never runs as a formula.
    `spreadsheet_id`.
 
 A Sheets error, such as a tab that does not exist, fails the run with
-Google's message. `base_url` exists so the tests can point the block at a
-stand-in server.
+Google's message. A preset or a test case can point the `sheets`
+connection at a stand-in server.

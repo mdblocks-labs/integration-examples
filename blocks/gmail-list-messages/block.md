@@ -12,9 +12,6 @@ params:
   max_results:
     dtype: int
     default: 20
-  base_url:
-    dtype: string
-    default: "https://gmail.googleapis.com"
   timeout_s:
     dtype: int
     default: 30
@@ -23,8 +20,12 @@ env:
 code:
   lang: python
   entry: gmail_list_messages.py
-secrets:
-  - GOOGLE_ACCESS_TOKEN
+connections:
+  gmail:
+    kind: http
+    base_url: https://gmail.googleapis.com
+    auth: bearer
+    secret: GOOGLE_ACCESS_TOKEN
 card:
   description: List the Gmail messages that match a search, or poll for new ones as an automation's source, with a Google sign-in, like n8n's Gmail Trigger.
   usage:
@@ -92,5 +93,6 @@ start the automation again.
 3. Set the `GOOGLE_ACCESS_TOKEN` secret to `credential://google`.
 
 mdBlocks puts a fresh access token in `GOOGLE_ACCESS_TOKEN` before each run
-and each poll; the block never sees a refresh token. `base_url` and
-`--base-url` exist so the tests can point the block at a stand-in server.
+and each poll; the block never sees a refresh token. A preset or a test
+case can point the `gmail` connection at a stand-in server, and a poll's
+`--base-url` does the same for the command.

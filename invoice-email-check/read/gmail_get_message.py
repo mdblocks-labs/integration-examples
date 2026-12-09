@@ -25,11 +25,12 @@ def body_text(payload):
     return ""
 
 
-def run(message, base_url, timeout_s):
+def run(message, timeout_s):
+    api = json.loads(os.environ["MDB_CONNECTION_GMAIL"])
     message_id = urllib.parse.quote(message["id"], safe="")
     request = urllib.request.Request(
-        f"{base_url.rstrip('/')}/gmail/v1/users/me/messages/{message_id}?format=full",
-        headers={"Authorization": f"Bearer {os.environ['GOOGLE_ACCESS_TOKEN']}"},
+        f"{api['base_url'].rstrip('/')}/gmail/v1/users/me/messages/{message_id}?format=full",
+        headers={"Authorization": f"Bearer {os.environ[api['secret']]}"},
     )
     try:
         with urllib.request.urlopen(request, timeout=timeout_s) as response:

@@ -14,9 +14,6 @@ params:
   linkedin_version:
     dtype: string
     default: "202609"
-  base_url:
-    dtype: string
-    default: "https://api.linkedin.com"
   timeout_s:
     dtype: int
     default: 30
@@ -25,8 +22,12 @@ env:
 code:
   lang: python
   entry: linkedin_create_post.py
-secrets:
-  - LINKEDIN_ACCESS_TOKEN
+connections:
+  linkedin:
+    kind: http
+    base_url: https://api.linkedin.com
+    auth: bearer
+    secret: LINKEDIN_ACCESS_TOKEN
 card:
   description: Publish a text post on LinkedIn as the signed-in member, with a LinkedIn sign-in, like n8n's LinkedIn node.
   usage:
@@ -91,5 +92,5 @@ author.
 
 LinkedIn gives a self-serve app no refresh token. The sign-in lasts 60 days;
 `mdb credentials list` shows when it ends, and after that a run fails until
-you add it again. `base_url` exists so the tests can point the block at a
-stand-in server.
+you add it again. A preset or a test case can point the `linkedin`
+connection at a stand-in server.
