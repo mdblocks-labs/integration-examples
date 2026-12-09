@@ -1,0 +1,6 @@
+{"object": "whatsapp_business_account", "entry": [{"id": "102290129340398", "changes": [{"field": "messages", "value": {
+  "messaging_product": "whatsapp",
+  "metadata": {"display_phone_number": "15550783881", "phone_number_id": "106540352242922"},
+  "contacts": [{"profile": {"name": "Sam Okafor"}, "wa_id": "15557654321"}],
+  "messages": [{"from": "15557654321", "id": "wamid.HBgLMTU1NTc2NTQzMjEVAgASGBQzQTlFRDJDNzg0NjFBMUIzQzdGNQA=", "timestamp": "1765184500",
+                "type": "text", "text": {"body": "Hi! Do you sell gift cards? I'd like one for my sister's birthday."}}]}}]}]}

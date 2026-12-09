@@ -1,0 +1,8 @@
+mdblocks: 1
+given:
+  message: {"id": "wamid.B2", "from": "15557654321", "name": "Sam Okafor", "text": "Do you sell gift cards?", "timestamp": "1765184500"}
+  draft: {"reply": "Yes, we sell gift cards.", "confidence": "high", "reason": "Shops usually do."}
+  pages: []
+expect:
+  action: "escalate"
+  ticket: {"from": "15557654321", "name": "Sam Okafor", "text": "Do you sell gift cards?", "reply": "Yes, we sell gift cards.", "confidence": "high", "reason": "Shops usually do.", "sources": []}

@@ -1,0 +1,26 @@
+{
+  "id": "msg_01TestKettleDraft",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-opus-5-5",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "test-signature"
+    },
+    {
+      "type": "text",
+      "text": "{\"reply\": \"Hi Ana, I am sorry your kettle arrived with a cracked lid. Damaged items are refunded or replaced at no cost: send us a photo of the damage with your order number and we will sort it out. A refund reaches your original payment method within 5 business days of approval.\", \"confidence\": \"high\", \"reason\": \"The refunds and returns page covers damaged items and says what the customer should send.\"}"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 268,
+    "output_tokens": 112,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  }
+}

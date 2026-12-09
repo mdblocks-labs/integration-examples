@@ -1,0 +1,8 @@
+mdblocks: 1
+given:
+  message: {"id": "wamid.A1", "from": "15551234567", "name": "Ana Ruiz", "text": "Can I return the kettle?", "timestamp": "1765184400"}
+  draft: {"reply": "Yes, within 30 days of delivery.", "confidence": "high", "reason": "The refunds page covers returns."}
+  pages: [{"id": "eade8ef6702a147aabf3a22c50892f2d", "url": "https://www.notion.so/eade8ef6702a147aabf3a22c50892f2d", "title": "Refunds and returns", "text": "You can return any item within 30 days of delivery for a full refund."}]
+expect:
+  action: "reply"
+  ticket: {"from": "15551234567", "name": "Ana Ruiz", "text": "Can I return the kettle?", "reply": "Yes, within 30 days of delivery.", "confidence": "high", "reason": "The refunds page covers returns.", "sources": ["https://www.notion.so/eade8ef6702a147aabf3a22c50892f2d"]}

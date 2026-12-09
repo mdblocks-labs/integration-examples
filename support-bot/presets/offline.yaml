@@ -1,0 +1,12 @@
+# The sample message, answered from the stand-in server `tools/fake_services.py`
+# instead of WhatsApp, Notion, Slack and Claude. Paths in `in:` resolve against
+# this file's directory.
+in:
+  event: ../samples/kettle.json
+  query_schema: ../query.schema.json
+  draft_schema: ../draft.schema.json
+params:
+  phone_number_id: "106540352242922"
+  channel: C0123456789
+  base_url: http://127.0.0.1:8765
+runner: local

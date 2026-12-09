@@ -1,0 +1,7 @@
+mdblocks: 1
+given:
+  search: {"query": "gift card"}
+params:
+  base_url: http://127.0.0.1:8765
+expect:
+  pages: []

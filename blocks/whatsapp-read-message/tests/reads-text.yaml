@@ -1,0 +1,6 @@
+mdblocks: 1
+given:
+  event: "@text.json"
+expect:
+  message: {"id": "wamid.HBgLMTU1NTEyMzQ1NjcVAgASGBQzQUVCNjA2RTk3MUUzMkM2QjZBRAA=", "from": "15551234567", "name": "Ana Ruiz", "text": "My kettle arrived with a cracked lid. Can I get a refund?", "timestamp": "1765184400"}
+  text: "My kettle arrived with a cracked lid. Can I get a refund?"

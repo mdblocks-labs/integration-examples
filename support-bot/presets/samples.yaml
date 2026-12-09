@@ -1,0 +1,11 @@
+# The sample message, answered from your own Notion pages and sent to your own
+# WhatsApp number and Slack channel. Paths in `in:` resolve against this
+# file's directory.
+in:
+  event: ../samples/kettle.json
+  query_schema: ../query.schema.json
+  draft_schema: ../draft.schema.json
+params:
+  phone_number_id: "106540352242922"
+  channel: C0123456789
+runner: local

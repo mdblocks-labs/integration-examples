@@ -1,7 +1,7 @@
 # Example mdBlocks integration blocks
 
 mdBlocks blocks that call Slack, Notion, WhatsApp, the Claude API and any
-HTTP API with a token kept in a secret, and a workflow that uses them. Each
+HTTP API with a token kept in a secret, and workflows that use them. Each
 block is one Python file with no dependency beyond the standard library,
 except the Claude block, which uses Anthropic's SDK.
 
@@ -9,13 +9,16 @@ except the Claude block, which uses Anthropic's SDK.
 |---|---|---|
 | [Slack post message](blocks/slack-post-message/) | Posts a message to a channel with `chat.postMessage` | `SLACK_BOT_TOKEN` |
 | [Notion create page](blocks/notion-create-page/) | Adds a row to a database, or a page under a page | `NOTION_TOKEN` |
+| [Notion search](blocks/notion-search/) | Finds pages by title and returns their text | `NOTION_TOKEN` |
 | [WhatsApp send message](blocks/whatsapp-send-message/) | Sends a text or template message with the Cloud API | `WHATSAPP_TOKEN` |
+| [WhatsApp read message](blocks/whatsapp-read-message/) | Reads the text message out of a webhook delivery | none |
 | [Claude extract to JSON](blocks/claude-extract-json/) | Reads an email or any text into JSON that matches a schema | `ANTHROPIC_API_KEY` |
 | [HTTP request](blocks/http-request/) | Calls any HTTP API and returns status, headers and body | `HTTP_REQUEST_TOKEN` |
 
 | Workflow | What it does |
 |---|---|
 | [Invoice email check](invoice-email-check/) | Reads an invoice email with Claude, checks the line items and the purchase order, then posts a Slack alert or adds a Notion row |
+| [WhatsApp support bot](support-bot/) | Answers a WhatsApp message from Notion help pages with Claude, or hands it to a person in Slack |
 
 Google, LinkedIn and X blocks need an OAuth sign-in rather than a token, and
 are not here yet.

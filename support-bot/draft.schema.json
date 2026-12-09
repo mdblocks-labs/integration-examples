@@ -1,0 +1,4 @@
+{"type": "object", "additionalProperties": false, "required": ["reply", "confidence", "reason"],
+ "properties": {"reply": {"type": "string", "description": "The reply to send the customer"},
+                "confidence": {"type": "string", "enum": ["high", "low"]},
+                "reason": {"type": "string", "description": "Why the confidence is what it is, in one sentence"}}}

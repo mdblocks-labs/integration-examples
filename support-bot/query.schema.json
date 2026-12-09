@@ -1,0 +1,2 @@
+{"type": "object", "additionalProperties": false, "required": ["query"],
+ "properties": {"query": {"type": "string", "description": "One or two words a help page title would contain"}}}

@@ -10,7 +10,7 @@ sleep 1
 export SLACK_BOT_TOKEN=xoxb-test NOTION_TOKEN=ntn_test WHATSAPP_TOKEN=whatsapp-test \
   ANTHROPIC_API_KEY=sk-ant-test HTTP_REQUEST_TOKEN=http-test
 status=0
-for block in blocks/*/ invoice-email-check/; do
+for block in blocks/*/ invoice-email-check/ support-bot/; do
   mdb test "$block" --allow-io "$@" || status=1
 done
 exit $status
