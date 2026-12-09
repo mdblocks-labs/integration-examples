@@ -1,11 +1,13 @@
-# The samples, sent to the stand-in server `tools/fake_services.py` instead of
-# Slack, Notion and Claude. Paths in `in:` resolve against this file's directory.
+# A Gmail message from the stand-in server `tools/fake_services.py`, which
+# also answers for Sheets, Slack, Calendar and Claude. Paths in `in:` resolve
+# against this file's directory.
 in:
-  email: ../samples/inv-2041.json
+  message: ../samples/inv-2041.json
   schema: ../schema.json
   orders: ../samples/orders.json
 params:
+  spreadsheet_id: 1vQ3xK9mTb7sLwP2eRj8YhN5cFa0dGu4zXo6iMk1BtE
+  range: Invoices
   channel: C0123456789
-  database_id: 0f3c9a1e2b7d4c58a6e1f2d3c4b5a697
   base_url: http://127.0.0.1:8765
 runner: local

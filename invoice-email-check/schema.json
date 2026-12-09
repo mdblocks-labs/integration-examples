@@ -1,13 +1,14 @@
 {
   "type": "object",
   "additionalProperties": false,
-  "required": ["vendor", "invoice_number", "po_number", "currency", "total", "line_items"],
+  "required": ["vendor", "invoice_number", "po_number", "currency", "total", "due_date", "line_items"],
   "properties": {
     "vendor": {"type": ["string", "null"]},
     "invoice_number": {"type": ["string", "null"]},
     "po_number": {"type": ["string", "null"]},
     "currency": {"type": ["string", "null"], "description": "ISO 4217 code, such as USD"},
     "total": {"type": ["number", "null"]},
+    "due_date": {"type": ["string", "null"], "description": "The date payment is due, as YYYY-MM-DD"},
     "line_items": {
       "type": "array",
       "items": {

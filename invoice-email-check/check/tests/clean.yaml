@@ -1,0 +1,8 @@
+mdblocks: 1
+given:
+  invoice: {"vendor": "Juniper Print & Pack", "invoice_number": "INV-3307", "po_number": "PO-7745", "currency": "USD", "total": 642.4, "due_date": "2026-12-21", "line_items": [{"description": "Shipping labels, 4x6", "quantity": 2000, "unit_price": 0.12, "amount": 240.0}, {"description": "Mailer boxes, small", "quantity": 400, "unit_price": 0.85, "amount": 340.0}, {"description": "Plate setup", "quantity": 1, "unit_price": 62.4, "amount": 62.4}]}
+  email: {"from": "Juniper Print & Pack <accounts@juniper-print.example>", "subject": "Juniper Print & Pack: invoice INV-3307"}
+  orders: [{"po_number": "PO-7745", "vendor": "Juniper Print & Pack", "amount": 642.40, "currency": "USD"}]
+expect:
+  action: "schedule"
+  finding: {"invoice_number": "INV-3307", "vendor": "Juniper Print & Pack", "po_number": "PO-7745", "currency": "USD", "total": 642.4, "due_date": "2026-12-21", "line_total": 642.4, "from": "Juniper Print & Pack <accounts@juniper-print.example>", "subject": "Juniper Print & Pack: invoice INV-3307", "problems": []}

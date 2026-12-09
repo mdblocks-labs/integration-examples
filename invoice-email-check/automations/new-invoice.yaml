@@ -1,0 +1,9 @@
+version: 1
+preset: ../presets/inbox.yaml
+on:
+  poll:
+    command: [uv, run, --script, blocks/gmail-list-messages/gmail_list_messages.py, --query, subject:invoice]
+    every: 5m
+    secrets: [GOOGLE_ACCESS_TOKEN]
+inputs:
+  in.message: trigger.item

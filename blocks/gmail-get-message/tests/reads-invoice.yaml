@@ -1,0 +1,7 @@
+mdblocks: 1
+given:
+  message: {"id": "19af3c2e5d7b1307", "threadId": "19af3c2e5d7b1307"}
+params:
+  base_url: http://127.0.0.1:8765
+expect:
+  email: {"id": "19af3c2e5d7b1307", "thread_id": "19af3c2e5d7b1307", "from": "Juniper Print & Pack <accounts@juniper-print.example>", "to": "ap@example.com", "subject": "Juniper Print & Pack: invoice INV-3307", "received": "2026-12-07T16:40:00Z", "body": "Hi,\n\nInvoice INV-3307 for your order PO-7745 is repeated below.\n\n  2,000 x Shipping labels, 4x6     @ 0.12   =   240.00\n    400 x Mailer boxes, small      @ 0.85   =   340.00\n      1 x Plate setup                       =    62.40\n\nTotal: 642.40 USD, due by 21 December 2026.\n\nBest regards,\nJuniper Print & Pack"}

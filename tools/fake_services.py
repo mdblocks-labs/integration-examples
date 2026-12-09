@@ -1,27 +1,31 @@
-"""fake_services.py — a stand-in for Slack, Notion, WhatsApp, Anthropic and an echo endpoint.
+"""fake_services.py — a stand-in for Slack, Notion, WhatsApp, Gmail, Sheets, Calendar, Anthropic and an echo endpoint.
 
 The block tests and the offline preset point every block's `base_url` at this
 server, so nothing reaches the real services. Run it with
 `python3 tools/fake_services.py [port]` (default 8765).
 
-Slack, Notion and WhatsApp answers are made from the request; Notion's search
-finds the invented help pages in `HELP_PAGES`. Anthropic answers
+Slack, Notion, WhatsApp, Sheets and Calendar answers are made from the request;
+Notion's search finds the invented help pages in `HELP_PAGES`, and Gmail serves
+the invented messages in `MAILBOX`. Anthropic answers
 are recordings in `tools/recordings/`, one file per request, named by the SHA-256
 of the request's `model`, `messages` and `output_config` as canonical JSON. An
 unknown request gets a 404 that names the file it looked for.
 """
+import base64
 import hashlib
 import json
 import re
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import parse_qs, unquote, urlsplit
 
 RECORDINGS = Path(__file__).parent / "recordings"
 TOKENS = {
     "slack": "Bearer xoxb-test",
     "notion": "Bearer ntn_test",
     "whatsapp": "Bearer whatsapp-test",
+    "google": "Bearer google-test",
     "anthropic": "sk-ant-test",
 }
 
@@ -39,6 +43,49 @@ HELP_PAGES = {
         "You can change or cancel an order until it ships. After that, return it instead.",
     ],
 }
+
+
+# An invented Gmail inbox, newest first: id -> (internalDate in ms, from, subject, body).
+MAILBOX = {
+    "19af3c2e5d7b1307": (1796661600000, "Juniper Print & Pack <accounts@juniper-print.example>",
+                         "Juniper Print & Pack: invoice INV-3307",
+                         "Hi,\n\nInvoice INV-3307 for your order PO-7745 is repeated below.\n\n"
+                         "  2,000 x Shipping labels, 4x6     @ 0.12   =   240.00\n"
+                         "    400 x Mailer boxes, small      @ 0.85   =   340.00\n"
+                         "      1 x Plate setup                       =    62.40\n\n"
+                         "Total: 642.40 USD, due by 21 December 2026.\n\nBest regards,\nJuniper Print & Pack"),
+    "19af2b9c41e02041": (1796656320000, "Alder Supply Co. <billing@alder-supply.example>",
+                         "Invoice INV-2041 for PO-7731",
+                         "Hello,\n\nPlease find our invoice INV-2041 for purchase order PO-7731.\n\n"
+                         "  40 x Pallet wrap, 500 m      @ 18.50   =   740.00\n"
+                         "  12 x Corner boards, 1.2 m    @  9.25   =   111.00\n"
+                         "   3 x Strapping kit           @ 69.00   =   207.00\n\n"
+                         "Total due: USD 1,178.00 by 6 January 2027.\n\nThank you,\nAlder Supply Co."),
+    "19af1a07c3d96e10": (1796648400000, "Priya Nair <priya@example.com>", "Lunch on Friday?",
+                         "Are you free for lunch on Friday? The usual place at 12:30."),
+}
+
+
+def gmail_matches(query, subject):
+    """The fake understands only `subject:<word>` terms, which must all be in the subject."""
+    words = [term.removeprefix("subject:").lower() for term in query.split() if term.startswith("subject:")]
+    return all(word in subject.lower() for word in words)
+
+
+def gmail_message(message_id):
+    internal_date, sender, subject, body = MAILBOX[message_id]
+    data = base64.urlsafe_b64encode(body.encode()).decode().rstrip("=")
+    headers = [{"name": "From", "value": sender}, {"name": "To", "value": "ap@example.com"}, {"name": "Subject", "value": subject}]
+    return {"id": message_id, "threadId": message_id, "labelIds": ["INBOX"], "snippet": body[:100],
+            "internalDate": str(internal_date), "sizeEstimate": len(body),
+            "payload": {"partId": "", "mimeType": "multipart/alternative", "filename": "", "headers": headers, "body": {"size": 0},
+                        "parts": [{"partId": "0", "mimeType": "text/plain", "filename": "",
+                                   "headers": [{"name": "Content-Type", "value": "text/plain; charset=UTF-8"}],
+                                   "body": {"size": len(body), "data": data}}]}}
+
+
+def google_error(code, message, status):
+    return {"error": {"code": code, "message": message, "status": status}}
 
 
 def help_page(title):
@@ -84,9 +131,33 @@ class Handler(BaseHTTPRequestHandler):
             return True
         return False
 
+    def google_refusal(self):
+        """Refuses a request without the Google test token, and says whether it did."""
+        if self.headers.get("Authorization") != TOKENS["google"]:
+            self.send_json(401, google_error(401, "Request had invalid authentication credentials.", "UNAUTHENTICATED"))
+            return True
+        return False
+
     def do_GET(self):
         if self.path.startswith("/echo"):
             return self.echo(None)
+        url = urlsplit(self.path)
+        if url.path.startswith("/gmail/v1/users/me/messages"):
+            if self.google_refusal():
+                return
+            query = {name: values[0] for name, values in parse_qs(url.query).items()}
+            if url.path == "/gmail/v1/users/me/messages":
+                found = [i for i, (_, _, subject, _) in MAILBOX.items() if gmail_matches(query.get("q", ""), subject)]
+                start = int(query.get("pageToken", 0))
+                end = start + int(query.get("maxResults", 100))
+                answer = {"messages": [{"id": i, "threadId": i} for i in found[start:end]], "resultSizeEstimate": len(found)}
+                if end < len(found):
+                    answer["nextPageToken"] = str(end)
+                return self.send_json(200, answer)
+            message_id = url.path.removeprefix("/gmail/v1/users/me/messages/")
+            if message_id not in MAILBOX:
+                return self.send_json(404, google_error(404, "Requested entity was not found.", "NOT_FOUND"))
+            return self.send_json(200, gmail_message(message_id))
         children = re.fullmatch(r"/v1/blocks/([0-9a-f]{32})/children(\?.*)?", self.path)
         if children:
             if self.notion_refusal():
@@ -131,6 +202,27 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json(400, {"error": {"message": "messaging_product is required", "code": 100}})
             return self.send_json(200, {"messaging_product": "whatsapp", "contacts": [{"input": body["to"], "wa_id": body["to"]}],
                                         "messages": [{"id": "wamid.TEST" + body["to"][-4:]}]})
+        sheets = re.fullmatch(r"/v4/spreadsheets/([^/]+)/values/([^/]+):append", path)
+        if sheets:
+            if self.google_refusal():
+                return
+            if sheets[1] == "missing":
+                return self.send_json(404, google_error(404, "Requested entity was not found.", "NOT_FOUND"))
+            sheet = unquote(sheets[2]).split("!")[0]
+            width = len(body["values"][0])
+            return self.send_json(200, {"spreadsheetId": sheets[1], "tableRange": f"{sheet}!A1:{chr(64 + width)}1",
+                                        "updates": {"spreadsheetId": sheets[1], "updatedRange": f"{sheet}!A2:{chr(64 + width)}2",
+                                                    "updatedRows": 1, "updatedColumns": width, "updatedCells": width}})
+        calendar = re.fullmatch(r"/calendar/v3/calendars/([^/]+)/events", path)
+        if calendar:
+            if self.google_refusal():
+                return
+            if "start" not in body or "end" not in body:
+                return self.send_json(400, google_error(400, "Missing end time.", "INVALID_ARGUMENT"))
+            event_id = hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()[:26]
+            return self.send_json(200, {"kind": "calendar#event", "id": event_id, "status": "confirmed",
+                                        "htmlLink": f"https://www.google.com/calendar/event?eid={event_id}",
+                                        "summary": body.get("summary"), "start": body["start"], "end": body["end"]})
         if path == "/v1/messages":
             # The SDK sends the key as x-api-key or, from API version 2026-10-21, as a bearer token.
             if TOKENS["anthropic"] not in (self.headers.get("x-api-key"), self.headers.get("Authorization", "").removeprefix("Bearer ")):

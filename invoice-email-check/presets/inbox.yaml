@@ -1,0 +1,11 @@
+# Your own Gmail, Sheet, Slack channel and calendar. The automation gives
+# `message` from each poll; for a run by hand, add `--in message=<file>`.
+# Paths in `in:` resolve against this file's directory.
+in:
+  schema: ../schema.json
+  orders: ../samples/orders.json
+params:
+  spreadsheet_id: 1vQ3xK9mTb7sLwP2eRj8YhN5cFa0dGu4zXo6iMk1BtE
+  range: Invoices
+  channel: C0123456789
+runner: local

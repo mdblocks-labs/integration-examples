@@ -1,0 +1,7 @@
+mdblocks: 1
+given: {}
+params:
+  query: subject:invoice
+  base_url: http://127.0.0.1:8765
+expect:
+  messages: [{"id": "19af3c2e5d7b1307", "threadId": "19af3c2e5d7b1307"}, {"id": "19af2b9c41e02041", "threadId": "19af2b9c41e02041"}]

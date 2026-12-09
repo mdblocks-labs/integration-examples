@@ -1,0 +1,8 @@
+mdblocks: 1
+given:
+  row: ["INV-2041"]
+params:
+  spreadsheet_id: missing
+  base_url: http://127.0.0.1:8765
+expect_state: failed
+expect_error: harness_error
