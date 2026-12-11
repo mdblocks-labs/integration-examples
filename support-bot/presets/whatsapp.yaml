@@ -1,0 +1,10 @@
+# Your own Notion pages, WhatsApp number and Slack channel. The automation
+# gives `event` from each webhook delivery; for a run by hand, add
+# `--in event=<file>`. Paths in `in:` resolve against this file's directory.
+in:
+  query_schema: ../query.schema.json
+  draft_schema: ../draft.schema.json
+params:
+  phone_number_id: "106540352242922"
+  channel: C0123456789
+runner: local

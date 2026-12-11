@@ -59,6 +59,14 @@ for case in inv-2041:schedule inv-3307:alert; do
   fi
 done
 
+# A WhatsApp read receipt reaches the support bot's webhook too: it declines and sends nothing.
+if out=$(mdb run support-bot --preset support-bot/presets/offline.yaml --in event=support-bot/samples/read-receipt.json 2>&1) &&
+  printf '%s' "$out" | grep -q " 10 skipped "; then
+  echo "pass         support-bot with a read receipt"
+else
+  printf '%s\n' "$out"; echo "fail         support-bot with a read receipt"; status=1
+fi
+
 # The social posts: drafted up to `fit`, refused when run by hand, and waiting
 # for one decision when an automation runs them. A copy of the project runs
 # the automation with the offline preset, so this checkout keeps no state.

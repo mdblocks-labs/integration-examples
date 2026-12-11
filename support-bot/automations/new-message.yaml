@@ -1,0 +1,8 @@
+version: 1
+preset: ../presets/whatsapp.yaml
+on:
+  webhook:
+    preset: meta
+    secret: WHATSAPP_APP_SECRET
+inputs:
+  in.event: trigger.body

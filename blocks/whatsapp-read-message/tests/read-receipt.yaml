@@ -1,5 +1,4 @@
 mdblocks: 1
 given:
   event: {"object": "whatsapp_business_account", "entry": [{"id": "102290129340398", "changes": [{"field": "messages", "value": {"messaging_product": "whatsapp", "metadata": {"display_phone_number": "15550783881", "phone_number_id": "106540352242922"}, "statuses": [{"id": "wamid.TEST4567", "status": "read", "timestamp": "1765184460", "recipient_id": "15551234567"}]}}]}]}
-expect_state: failed
-expect_error: harness_error
+expect_state: declined

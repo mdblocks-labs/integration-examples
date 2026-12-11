@@ -2,6 +2,7 @@
 mdblocks: 1
 kind: leaf
 execution: transform
+may_decline: true
 ports:
   in:
     event: Json
@@ -21,7 +22,7 @@ card:
   intended_use:
     - The first step of a workflow that answers WhatsApp messages.
   limitations:
-    - Reads text messages only. Images, voice notes, reactions and status updates fail the run.
+    - Reads text messages only. Images, voice notes and reactions fail the run.
     - A delivery with more than one message fails the run rather than dropping any.
   task_tags:
     - parse
@@ -47,6 +48,8 @@ This block takes that body as `event` and returns the message in `message`:
 their WhatsApp profile, or empty. `text` is the message's text alone, for a
 block that should not see the sender's number.
 
-A delivery that holds no message, such as a delivery or read receipt, more
-than one message, or a message that is not text, fails the run and says
-which.
+A delivery that holds no message, such as a delivery or read receipt,
+declines: the run ends there as a success and nothing after this block runs.
+WhatsApp posts these receipts to the same webhook as messages. A delivery
+with more than one message, or a message that is not text, fails the run and
+says which.

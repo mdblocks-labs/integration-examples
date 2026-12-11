@@ -1,5 +1,7 @@
 """whatsapp_read_message.py — the one text message in a WhatsApp webhook delivery."""
 
+from mdb import Decline
+
 
 def run(event):
     found = []
@@ -9,6 +11,8 @@ def run(event):
             names = {c["wa_id"]: c.get("profile", {}).get("name", "") for c in value.get("contacts", [])}
             for message in value.get("messages", []):
                 found.append((message, names.get(message["from"], "")))
+    if not found:
+        raise Decline("the delivery holds no message, such as a delivery or read receipt")
     if len(found) != 1:
         raise ValueError(f"the delivery holds {len(found)} messages; this block reads exactly one")
     message, name = found[0]

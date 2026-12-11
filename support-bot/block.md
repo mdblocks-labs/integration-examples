@@ -75,7 +75,9 @@ mdb run support-bot --preset support-bot/presets/offline.yaml
 In the sample, Ana's kettle arrived with a cracked lid. The refunds page
 covers damage, so the run takes `reply`. Set `event` to
 `../samples/gift-card.json` in the preset: no page covers gift cards, so the
-run takes `escalate`.
+run takes `escalate`. Add `--in event=support-bot/samples/read-receipt.json`
+for a read receipt rather than a message: `read` declines, and the run ends
+there as a success without sending anything.
 
 ## Use your own
 
@@ -85,15 +87,37 @@ run takes `escalate`.
 2. Share your help pages with the Notion integration. Give each page a title
    that names its topic, such as "Refunds and returns": Notion's search
    matches titles only.
-3. In `presets/samples.yaml`, set `phone_number_id` to your WhatsApp business
-   number's ID and `channel` to your Slack channel's ID.
-4. Save a message's webhook body as JSON, like
-   [`samples/kettle.json`](samples/kettle.json), and point `event` at it.
+3. In `presets/whatsapp.yaml`, set `phone_number_id` to your WhatsApp
+   business number's ID and `channel` to your Slack channel's ID.
+4. To answer one message by hand, save its webhook body as JSON, like
+   [`samples/kettle.json`](samples/kettle.json), and run
+   `mdb run support-bot --preset support-bot/presets/whatsapp.yaml --in event=<file>`.
 
-Each run answers one message. WhatsApp sends new messages only to a webhook
-and has no way to ask for them, so on this machine you start each run
-yourself. When mdBlocks' hosted webhook trigger arrives, an automation with
-`on.webhook` and `preset: meta` will run this workflow for every message
-WhatsApp delivers, with `in.event: trigger.body`.
+## Answer every message
+
+[`automations/new-message.yaml`](automations/new-message.yaml) runs the
+workflow for each delivery WhatsApp posts to its webhook, with the body as
+`event`. mdBlocks cloud hosts the webhook URL, so the automation runs in your
+cloud workspace: a plain `mdb automations enable` on this machine refuses it
+with `L559`.
+
+1. Link the project to a workspace with `mdb cloud link`.
+2. Set each secret at the workspace with `mdb cloud secrets set <NAME>`,
+   which reads the value from standard input: the four keys above, and
+   `WHATSAPP_APP_SECRET`, the App secret under App settings > Basic in Meta's
+   app dashboard. mdBlocks checks each delivery's signature with it.
+3. Run `mdb automations enable support-bot:new-message --cloud`. It prints
+   the webhook URL once, so copy it then. `mdb automations rotate-url`
+   makes a new one if you lose it.
+4. In Meta's app dashboard, open WhatsApp > Configuration and edit the
+   webhook. Paste the URL as the Callback URL and enter any text as the
+   Verify token: mdBlocks answers Meta's check without reading
+   `hub.verify_token`, so the URL is what keeps the webhook private. Then
+   subscribe to the `messages` field.
+5. Try it with Run now, which takes the body from a file:
+   `mdb automations run support-bot:new-message --file support-bot/samples/kettle.json`.
+
+WhatsApp posts delivery and read receipts to the same URL as messages. For
+those, `read` declines: the run ends as a success and sends nothing.
 
 A reply goes out as soon as `decide` allows it; nobody approves it first.
