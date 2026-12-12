@@ -82,7 +82,9 @@ else
   echo "pass         social-posts run by hand is refused"
 fi
 mkdir "$scratch/project"
-cp -R mdblocks.toml tools social-posts "$scratch/project/"
+mkdir "$scratch/project/.mdblocks"
+cp .mdblocks/project.toml "$scratch/project/.mdblocks/"
+cp -R tools social-posts "$scratch/project/"
 sed 's#presets/weekly.yaml#presets/offline.yaml#' social-posts/automations/weekly.yaml > "$scratch/project/social-posts/automations/weekly.yaml"
 (
   cd "$scratch/project"
