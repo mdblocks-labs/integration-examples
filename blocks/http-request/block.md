@@ -25,7 +25,7 @@ connections:
     auth: bearer
     secret: HTTP_REQUEST_TOKEN
 card:
-  description: Call any HTTP or REST API and get the status, headers and body back, like n8n's HTTP Request node. Sends a bearer token from a secret.
+  description: Call any HTTP or REST API and get the status, headers and body back. Sends a bearer token from a secret.
   usage:
     - component
   title: HTTP request

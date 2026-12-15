@@ -26,7 +26,7 @@ connections:
     auth: bearer
     secret: GOOGLE_ACCESS_TOKEN
 card:
-  description: Create an event in a Google Calendar, such as a reminder on a payment's due date, with a Google sign-in, like n8n's Google Calendar node.
+  description: Create an event in a Google Calendar, such as a reminder on a payment's due date, with a Google sign-in.
   usage:
     - component
   title: Google Calendar create event

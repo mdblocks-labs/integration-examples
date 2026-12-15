@@ -29,7 +29,7 @@ connections:
     auth: bearer
     secret: GOOGLE_ACCESS_TOKEN
 card:
-  description: Add a row to the bottom of a Google Sheets tab, with a Google sign-in, like n8n's Google Sheets node.
+  description: Add a row to the bottom of a Google Sheets tab, with a Google sign-in.
   usage:
     - component
   title: Google Sheets append row

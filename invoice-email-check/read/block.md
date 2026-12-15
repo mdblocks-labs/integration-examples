@@ -23,7 +23,7 @@ connections:
     auth: bearer
     secret: GOOGLE_ACCESS_TOKEN
 card:
-  description: Read one Gmail message as its sender, recipients, subject, time and text, with a Google sign-in, like n8n's Gmail node.
+  description: Read one Gmail message as its sender, recipients, subject, time and text, with a Google sign-in.
   usage:
     - component
   title: Gmail get message

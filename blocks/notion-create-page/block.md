@@ -29,7 +29,7 @@ connections:
     auth: bearer
     secret: NOTION_TOKEN
 card:
-  description: Add a row to a Notion database, or a page under another page, with an internal integration token, like n8n's Notion node.
+  description: Add a row to a Notion database, or a page under another page, with an internal integration token.
   usage:
     - component
   title: Notion create page

@@ -23,7 +23,7 @@ connections:
     auth: bearer
     secret: X_ACCESS_TOKEN
 card:
-  description: Publish a post on X as the signed-in account, with an X sign-in, like n8n's X node.
+  description: Publish a post on X as the signed-in account, with an X sign-in.
   usage:
     - component
   title: X create post

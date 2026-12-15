@@ -29,7 +29,7 @@ connections:
     auth: bearer
     secret: LINKEDIN_ACCESS_TOKEN
 card:
-  description: Publish a text post on LinkedIn as the signed-in member, with a LinkedIn sign-in, like n8n's LinkedIn node.
+  description: Publish a text post on LinkedIn as the signed-in member, with a LinkedIn sign-in.
   usage:
     - component
   title: LinkedIn create post

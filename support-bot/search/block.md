@@ -29,7 +29,7 @@ connections:
     auth: bearer
     secret: NOTION_TOKEN
 card:
-  description: Find Notion pages whose titles match a query and return their text, with an internal integration token, like n8n's Notion search.
+  description: Find Notion pages whose titles match a query and return their text, with an internal integration token.
   usage:
     - component
   title: Notion search

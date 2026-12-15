@@ -32,7 +32,7 @@ connections:
     auth: bearer
     secret: ANTHROPIC_API_KEY
 card:
-  description: Turn an email, a message or any text into JSON that matches a schema you give, with Claude and an Anthropic API key. Structured output, like n8n's Information Extractor.
+  description: Turn an email, a message or any text into JSON that matches a schema you give, with Claude and an Anthropic API key.
   usage:
     - component
   title: Claude extract to JSON

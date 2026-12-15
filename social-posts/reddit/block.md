@@ -31,7 +31,7 @@ connections:
     auth: bearer
     secret: REDDIT_ACCESS_TOKEN
 card:
-  description: Submit a text or link post to a subreddit as the signed-in Reddit account, with a Reddit sign-in, like n8n's Reddit node.
+  description: Submit a text or link post to a subreddit as the signed-in Reddit account, with a Reddit sign-in.
   usage:
     - component
   title: Reddit submit post

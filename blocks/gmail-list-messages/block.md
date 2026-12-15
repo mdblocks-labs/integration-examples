@@ -27,7 +27,7 @@ connections:
     auth: bearer
     secret: GOOGLE_ACCESS_TOKEN
 card:
-  description: List the Gmail messages that match a search, or poll for new ones as an automation's source, with a Google sign-in, like n8n's Gmail Trigger.
+  description: List the Gmail messages that match a search, or poll for new ones as an automation's source, with a Google sign-in.
   usage:
     - component
   title: Gmail list messages

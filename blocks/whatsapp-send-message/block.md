@@ -29,7 +29,7 @@ connections:
     auth: bearer
     secret: WHATSAPP_TOKEN
 card:
-  description: Send a WhatsApp message through the WhatsApp Business Cloud API with a system-user token, like n8n's WhatsApp node.
+  description: Send a WhatsApp message through the WhatsApp Business Cloud API with a system-user token.
   usage:
     - component
   title: WhatsApp send message

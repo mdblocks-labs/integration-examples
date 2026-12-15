@@ -26,7 +26,7 @@ connections:
     auth: bearer
     secret: SLACK_BOT_TOKEN
 card:
-  description: Post a message to a Slack channel with a bot token, like n8n's Slack node.
+  description: Post a message to a Slack channel with a bot token.
   usage:
     - component
   title: Slack post message
